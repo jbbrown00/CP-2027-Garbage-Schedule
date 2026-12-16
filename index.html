@@ -25,10 +25,10 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 h3{font-size:1.15rem}
 ul{list-style:none;margin:.5rem 0 0;padding:0}
 li{padding:.55rem 0;border-top:1px solid var(--line)}
-li div{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;margin-top:.4rem}
-.item{display:flex;align-items:center;gap:.5rem}
-li b{font-weight:600}
-li small{display:block;font-weight:400;color:var(--mute)}
+li div{display:flex;gap:.4rem;margin-top:.4rem}
+.item{flex:0 0 calc((100% - .8rem)/3);min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:.45rem .2rem;border-radius:4px 4px 10px 10px;border-top:5px solid rgba(0,0,0,.35);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);line-height:1.2}
+.item b{font-weight:600;font-size:.95rem}
+.item small{font-size:.75rem}
 .bin{width:1.3rem;height:1.6rem;border-radius:2px 2px 5px 5px;border-top:5px solid rgba(0,0,0,.35);outline:1px solid var(--line);flex:none}
 .note{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:.4rem .6rem;margin-top:.5rem;font-weight:600}
 time{display:block;font:700 1.1rem "Barlow Semi Condensed",system-ui,sans-serif}
@@ -56,10 +56,10 @@ for(let i=0;i<52;i++){
   const hol=[-2,-1,0].map(n=>add(wed,n)).map(x=>({x,n:H[(x.getUTCMonth()+1)+"-"+x.getUTCDate()]})).find(h=>h.n);
   weeks.push({wed,garbage:i%2===0,hol,rec:hol?add(wed,1):wed});
 }
-const bin=(c,name,sub)=>`<span class="item"><span class="bin" style="background:${c}"></span><b>${name}<small>${sub}</small></b></span>`;
+const bin=(c,name,sub)=>`<span class="item" style="background:${c}"><b>${name}</b><small>${sub}</small></span>`;
 function days(w){
   const wed=(w.garbage?bin("#3d3f42","Garbage","Owner bin"):"")+bin("#2e8b45","Organics","Green bin");
-  const rec=bin("#1f68c1","Recycle","Blue bin")+bin("#9aa0a6","Glass","Gray bin");
+  const rec=bin("linear-gradient(90deg,#1f68c1 60%,#60676e 60%)","Recycle/<wbr>Glass","Blue + gray");
   const li=(date,items)=>`<li><time>${fmt(date)}</time><div>${items}</div></li>`;
   return w.hol?li(w.wed,wed)+li(w.rec,rec):li(w.wed,wed+rec);
 }
